@@ -12,17 +12,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout feature1 branch
-        uses: actions/checkout@v2
-        with:
-          ref: temp1
-
-      - name: Checkout feature2 branch
+      - name: Checkout temp2 branch
         uses: actions/checkout@v2
         with:
           ref: temp2
 
-      - name: Merge feature1 into feature2
+      - name: Checkout temp1 branch
+        uses: actions/checkout@v2
+        with:
+          ref: temp1
+
+      - name: Merge temp2 into temp1
         run: |
-          git merge origin/temp1
-          git push origin temp2
+          git merge origin/temp2 --allow-unrelated-histories --strategy-option theirs
+          git push origin temp1
