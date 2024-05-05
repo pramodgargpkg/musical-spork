@@ -26,3 +26,6 @@ jobs:
         run: |
           git merge origin/temp2 --allow-unrelated-histories --strategy-option theirs
           git push origin temp1
+
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
